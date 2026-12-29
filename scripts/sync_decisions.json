@@ -1,0 +1,26 @@
+[
+    {
+        "manufacturer": "Polymaker",
+        "fork": {
+            "name": "HT-PLA-GF {color_name}",
+            "material": "PLA"
+        },
+        "upstream": {
+            "name": "HT {color_name}",
+            "material": "PLA-GF12"
+        },
+        "same_product": true
+    },
+    {
+        "manufacturer": "Polymaker",
+        "fork": {
+            "name": "Panchroma™ Translucent {color_name}",
+            "material": "PLA"
+        },
+        "upstream": {
+            "name": "Panchroma™ Semi-Translucent {color_name}",
+            "material": "PLA"
+        },
+        "same_product": true
+    }
+]
