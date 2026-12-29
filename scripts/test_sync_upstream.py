@@ -2,8 +2,10 @@
 
 import copy
 import json
+import tempfile
+from pathlib import Path
 
-from sync_upstream import compiled, merge_catalog, merge_materials
+from sync_upstream import compiled, load_decisions, merge_catalog, merge_materials
 
 
 def filament(name="{color_name}", material="PLA", colors=("Black",), weights=(1000,), **extra):
@@ -74,6 +76,17 @@ def test_decisions():
     assert names(merged) == ["HT Blue", "HT Pink", "HT Red"] and not report["undecided"]
     merged, report = merge_catalog({}, fork, up, [{**ruling, "same_product": False}])
     assert len(names(merged)) == 5 and not report["undecided"]
+
+    # The snippet the report prints must not count until it is filled in.
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "decisions.json"
+        path.write_text(json.dumps([{**ruling, "same_product": None}]))
+        try:
+            load_decisions(path)
+        except SystemExit:
+            pass
+        else:
+            raise AssertionError("an unanswered decision was accepted")
 
 
 def test_materials():

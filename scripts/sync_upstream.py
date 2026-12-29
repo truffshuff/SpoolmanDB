@@ -123,7 +123,11 @@ def same_line(a: dict, b: dict) -> bool:
 
 
 def load_decisions(path: Path = DECISIONS) -> list[dict]:
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    decisions = json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+    for d in decisions:
+        if not isinstance(d["same_product"], bool):
+            sys.exit(f"{path}: set same_product to true or false for {d['fork']['name']!r}")
+    return decisions
 
 
 def decision_for(decisions, manufacturer, filament):
@@ -291,8 +295,10 @@ def print_report(report: dict, materials: tuple, lost: list[str]) -> None:
 
 
 def apply(ref: str, merged: dict, materials: str, summary: str) -> None:
-    if git("branch", "--show-current") in ("main", "master"):
-        git("switch", "-c", f"sync/upstream-{date.today()}")
+    start = git("branch", "--show-current")
+    branch = f"sync/upstream-{date.today()}" if start in ("main", "master") else None
+    if branch:
+        git("switch", "-c", branch)
     tracks_compiled = bool(git("ls-files", COMPILED))
 
     git("merge", "--no-ff", "--no-commit", ref, check=False)
@@ -303,6 +309,9 @@ def apply(ref: str, merged: dict, materials: str, summary: str) -> None:
                  if not is_catalog(p) and p != COMPILED]
     if conflicts:
         git("merge", "--abort")
+        if branch:
+            git("switch", start)
+            git("branch", "-d", branch)
         sys.exit("Merge undone. Conflicts outside the catalog need a manual merge first:\n  "
                  + "\n  ".join(conflicts))
 
