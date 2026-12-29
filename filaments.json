@@ -187709,6 +187709,40 @@
     "country_of_origin": null
   },
   {
+    "id": "polymaker_pla_panchromatrimattesapphireblue-sunshineyellow-electricmagenta_1000_175_c",
+    "manufacturer": "Polymaker",
+    "name": "Panchroma\u2122 Tri Matte Sapphire Blue-Sunshine Yellow-Electric Magenta",
+    "material": "PLA",
+    "density": 1.37,
+    "weight": 1000.0,
+    "spool_weight": 140.0,
+    "spool_type": "cardboard",
+    "diameter": 1.75,
+    "color_hex": null,
+    "color_hexes": [
+      "0163A6",
+      "F9DA07",
+      "F05B8F"
+    ],
+    "transmission_distance": null,
+    "extruder_temp": null,
+    "extruder_temp_range": [
+      190,
+      230
+    ],
+    "bed_temp": null,
+    "bed_temp_range": [
+      25,
+      60
+    ],
+    "finish": "matte",
+    "multi_color_direction": "coaxial",
+    "pattern": null,
+    "translucent": false,
+    "glow": false,
+    "country_of_origin": null
+  },
+  {
     "id": "polymaker_pla_polylitecosplaversiona_1000_175_c",
     "manufacturer": "Polymaker",
     "name": "PolyLite CosPLA Version A",

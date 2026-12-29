@@ -1608,6 +1608,41 @@
             ]
         },
         {
+            "name": "Panchroma™ Tri Matte {color_name}",
+            "material": "PLA",
+            "density": 1.37,
+            "weights": [
+                {
+                    "weight": 1000.0,
+                    "spool_weight": 140.0,
+                    "spool_type": "cardboard"
+                }
+            ],
+            "diameters": [
+                1.75
+            ],
+            "extruder_temp_range": [
+                190,
+                230
+            ],
+            "bed_temp_range": [
+                25,
+                60
+            ],
+            "colors": [
+                {
+                    "name": "Sapphire Blue-Sunshine Yellow-Electric Magenta",
+                    "hexes": [
+                        "0163A6",
+                        "F9DA07",
+                        "F05B8F"
+                    ],
+                    "finish": "matte",
+                    "multi_color_direction": "coaxial"
+                }
+            ]
+        },
+        {
             "name": "Panchroma™ Dual Silk {color_name}",
             "material": "PLA",
             "density": 1.24,
