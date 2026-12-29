@@ -23,6 +23,7 @@ from lint_filaments import allowed_keys, lint_file  # noqa: E402
 from preview_catalog import PLACEHOLDER, squash, tokens  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+NAME_LIMIT = 64  # Spoolman refuses to add a filament with a longer name
 PER_COLOR = ("name", "hex", "hexes", "transmission_distance")
 
 
@@ -253,7 +254,13 @@ def main() -> None:
     same = line is not None and yes("Is it only a new colour of exactly that line?")
     name = ask("\nColour name")
     color = new_color(name, ask_hexes(data), line)
-    entries = insert(data, line, color, None if same else new_line(line))
+    fresh = None if same else new_line(line)
+    full = (fresh or line)["name"]
+    while (length := len(full.replace(PLACEHOLDER, color["name"]))) > NAME_LIMIT:
+        print(f"\n{full.replace(PLACEHOLDER, color['name'])!r} has {length} characters, "
+              f"but Spoolman allows {NAME_LIMIT}.")
+        name = color["name"] = ask("Shorter colour name")
+    entries = insert(data, line, color, fresh)
 
     print("\nThis will be added:")
     for e in entries:

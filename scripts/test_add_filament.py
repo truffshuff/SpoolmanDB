@@ -64,6 +64,10 @@ def test():
     files, out = run("acme", "Matte Electric Magenta", "n", "1", "y", "Electric Magenta", "C01020")
     assert files["acme.json"] == ACME and "already in the catalog" in out
 
+    # Spoolman can't add names over 64 characters, so a shorter one is asked for.
+    files, out = run("acme", "Matte Red", "1", "y", "R" * 59, "C01020", "R" * 58, "y")
+    assert files["acme.json"]["filaments"][1]["colors"][-1]["name"] == "R" * 58, out
+
     # A new brand from scratch; bad answers are asked again.
     files, out = run("New Brand", "PETG Teal", "Teal", "nonsense", "008080", "-", "PETG",
                      "heavy", "1.27", "1000", "200", "plastic", "", "230-250", "80", "y")
