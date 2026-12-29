@@ -277,6 +277,7 @@ def print_report(report: dict, materials: tuple, lost: list[str]) -> None:
         print(f"\nIDs in the fork today that will no longer exist: {len(lost)}")
         for id_ in lost:
             print(f"  {id_}")
+        print("  Run scripts/relink_spoolman.py to see which of them your Spoolman uses.")
 
     if report["undecided"]:
         print(f"\nNeeds a decision, may be the same product: {len(report['undecided'])}")
