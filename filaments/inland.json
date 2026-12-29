@@ -735,6 +735,10 @@
             "density": 1.14,
             "weights": [
                 {
+                    "weight": 500,
+                    "spool_weight": 142
+                },
+                {
                     "weight": 1000,
                     "spool_weight": 150
                 }
