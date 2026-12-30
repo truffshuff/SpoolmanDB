@@ -3225,6 +3225,47 @@
             ]
         },
         {
+            "name": "Panchroma™ Gradient Crystal {color_name}",
+            "material": "PLA",
+            "density": 1.17,
+            "weights": [
+                {
+                    "weight": 1000.0,
+                    "spool_weight": 145.0,
+                    "spool_type": "cardboard"
+                }
+            ],
+            "diameters": [
+                1.75
+            ],
+            "extruder_temp_range": [
+                190,
+                230
+            ],
+            "bed_temp_range": [
+                25,
+                60
+            ],
+            "translucent": true,
+            "colors": [
+                {
+                    "name": "Citrine",
+                    "hexes": [
+                        "DAD5C2",
+                        "FFE10E"
+                    ]
+                },
+                {
+                    "name": "Carnelian",
+                    "hexes": [
+                        "F99D39",
+                        "EA4E2F"
+                    ]
+                }
+            ],
+            "multi_color_direction": "longitudinal"
+        },
+        {
             "name": "ABS Pro {color_name}",
             "material": "ABS",
             "density": 1.04,

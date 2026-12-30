@@ -178103,6 +178103,72 @@
     "country_of_origin": null
   },
   {
+    "id": "polymaker_pla_panchromagradientcrystalcarnelian_1000_175_c",
+    "manufacturer": "Polymaker",
+    "name": "Panchroma\u2122 Gradient Crystal Carnelian",
+    "material": "PLA",
+    "density": 1.17,
+    "weight": 1000.0,
+    "spool_weight": 145.0,
+    "spool_type": "cardboard",
+    "diameter": 1.75,
+    "color_hex": null,
+    "color_hexes": [
+      "F99D39",
+      "EA4E2F"
+    ],
+    "transmission_distance": null,
+    "extruder_temp": null,
+    "extruder_temp_range": [
+      190,
+      230
+    ],
+    "bed_temp": null,
+    "bed_temp_range": [
+      25,
+      60
+    ],
+    "finish": null,
+    "multi_color_direction": "longitudinal",
+    "pattern": null,
+    "translucent": true,
+    "glow": false,
+    "country_of_origin": null
+  },
+  {
+    "id": "polymaker_pla_panchromagradientcrystalcitrine_1000_175_c",
+    "manufacturer": "Polymaker",
+    "name": "Panchroma\u2122 Gradient Crystal Citrine",
+    "material": "PLA",
+    "density": 1.17,
+    "weight": 1000.0,
+    "spool_weight": 145.0,
+    "spool_type": "cardboard",
+    "diameter": 1.75,
+    "color_hex": null,
+    "color_hexes": [
+      "DAD5C2",
+      "FFE10E"
+    ],
+    "transmission_distance": null,
+    "extruder_temp": null,
+    "extruder_temp_range": [
+      190,
+      230
+    ],
+    "bed_temp": null,
+    "bed_temp_range": [
+      25,
+      60
+    ],
+    "finish": null,
+    "multi_color_direction": "longitudinal",
+    "pattern": null,
+    "translucent": true,
+    "glow": false,
+    "country_of_origin": null
+  },
+  {
     "id": "polymaker_pla_panchromaluminousblue_1000_175_n",
     "manufacturer": "Polymaker",
     "name": "Panchroma\u2122 Luminous Blue",
